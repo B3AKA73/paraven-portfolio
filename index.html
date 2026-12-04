@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParaVen. — Bea Kate D. Dulagan | Tech Portfolio</title>
+  <meta name="description" content="My Future-Ready Tech Portfolio — Bea Kate D. Dulagan, BSEMC – Gamification & Design student at CIIT College of Arts and Technology." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#030c23', // Primary Deep Navy Background
+              900: '#06112d', // Alternate Section Surface
+              850: '#071435', // Card Background
+              800: '#0a1a42', // Card Hover Background
+            },
+            mint: '#04e2b9',   // Primary Mint/Teal Accent
+            pink: '#ff9fbe',   // Secondary Soft Pink Accent
+            ice: '#e7f1ff',    // Primary Crisp Ice-White Text
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Palette & Scrollbar */
+    :root {
+      --bg-primary: #030c23;
+      --bg-surface: #071435;
+      --accent-mint: #04e2b9;
+      --accent-pink: #ff9fbe;
+      --text-ice: #e7f1ff;
+    }
+
+    body {
+      background-color: #030c23;
+      color: #e7f1ff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030c23;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0d2152;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #04e2b9;
+    }
+
+    /* Orbital Animations matching ParaVen Template */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverseSlow {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .orbit-cw {
+      animation: spinSlow 34s linear infinite;
+      transform-origin: 250px 250px;
+    }
+    .orbit-ccw {
+      animation: spinReverseSlow 48s linear infinite;
+      transform-origin: 250px 250px;
+    }
+    .node-pulse {
+      animation: pulseGlow 3.2s ease-in-out infinite;
+    }
+
+    /* Card Surface & Subtle Hover Elevation */
+    .pv-card {
+      background: linear-gradient(160deg, rgba(9, 23, 58, 0.85) 0%, rgba(5, 15, 42, 0.92) 100%);
+      border: 1px solid rgba(231, 241, 255, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .pv-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(4, 226, 185, 0.38);
+      box-shadow: 0 14px 34px -10px rgba(4, 226, 185, 0.12);
+    }
+
+    /* Goal Card Top Gradient Border */
+    .goal-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .goal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #04e2b9 0%, #ff9fbe 100%);
+      opacity: 0.85;
+    }
+
+    /* Subtle Hero Wave Mesh Overlay */
+    .wave-bg {
+      background-image: radial-gradient(circle at 75% 42%, rgba(4, 226, 185, 0.06) 0%, transparent 48%),
+                        radial-gradient(circle at 20% 70%, rgba(255, 159, 190, 0.04) 0%, transparent 45%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mint selection:text-navy-950">
+
+  <!-- =========================================================
+       TOP NAVIGATION BAR
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-[#030c23]/80 backdrop-blur-md border-b border-[#e7f1ff]/[0.06]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="font-display font-extrabold text-xl sm:text-2xl tracking-tight flex items-center gap-1 group">
+        <span class="text-[#e7f1ff]">Para</span><span class="text-[#04e2b9]">Ven</span><span class="text-[#ff9fbe] group-hover:translate-x-0.5 transition-transform inline-block">.</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-xs sm:text-sm font-medium text-[#e7f1ff]/75">
+        <a href="#home" class="nav-link hover:text-[#04e2b9] transition-colors">Home</a>
+        <a href="#about" class="nav-link hover:text-[#04e2b9] transition-colors">About</a>
+        <a href="#works" class="nav-link hover:text-[#04e2b9] transition-colors">Works</a>
+        <a href="#goals" class="nav-link hover:text-[#04e2b9] transition-colors">Goals</a>
+      </nav>
+
+      <!-- Right CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#04e2b9] border border-[#04e2b9]/50 bg-[#04e2b9]/[0.06] hover:bg-[#04e2b9] hover:text-[#030c23] transition-all duration-200 shadow-[0_0_20px_rgba(4,226,185,0.12)]">
+          <span>Let's Connect</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg text-[#e7f1ff]/80 hover:text-[#04e2b9] hover:bg-[#e7f1ff]/5 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#06112d] border-b border-[#e7f1ff]/10 px-6 py-4 space-y-3">
+      <a href="#home" class="block py-2 text-sm font-medium text-[#e7f1ff]/85 hover:text-[#04e2b9]">Home</a>
+      <a href="#about" class="block py-2 text-sm font-medium text-[#e7f1ff]/85 hover:text-[#04e2b9]">About Me</a>
+      <a href="#works" class="block py-2 text-sm font-medium text-[#e7f1ff]/85 hover:text-[#04e2b9]">Learning &amp; Works</a>
+      <a href="#goals" class="block py-2 text-sm font-medium text-[#e7f1ff]/85 hover:text-[#04e2b9]">Goals &amp; Direction</a>
+      <a href="#contact" class="block py-2 text-sm font-semibold text-[#04e2b9]">Let's Connect ↗</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO / LANDING SECTION
+  ========================================================== -->
+  <section id="home" class="relative min-h-screen pt-28 pb-20 sm:pt-36 sm:pb-28 flex items-center wave-bg overflow-hidden">
+    <!-- Decorative Top-Right & Bottom-Left Topographic Wave Lines (matching template) -->
+    <svg class="pointer-events-none absolute top-12 right-0 w-[420px] sm:w-[560px] opacity-25 text-[#04e2b9]" viewBox="0 0 500 220" fill="none">
+      <path d="M40 10 C 160 95, 310 -10, 500 75" stroke="currentColor" stroke-width="1" />
+      <path d="M20 35 C 150 120, 320 15, 500 100" stroke="currentColor" stroke-width="1" />
+      <path d="M0 60 C 140 145, 330 40, 500 125" stroke="currentColor" stroke-width="1" />
+      <path d="M-20 85 C 130 170, 340 65, 500 150" stroke="currentColor" stroke-width="1" />
+      <path d="M-40 110 C 120 195, 350 90, 500 175" stroke="#ff9fbe" stroke-opacity="0.55" stroke-width="1" />
+    </svg>
+
+    <svg class="pointer-events-none absolute bottom-4 left-0 w-[340px] sm:w-[480px] opacity-20 text-[#04e2b9]" viewBox="0 0 500 200" fill="none">
+      <path d="M0 40 C 140 10, 260 130, 460 95" stroke="currentColor" stroke-width="1" />
+      <path d="M0 65 C 150 35, 270 155, 480 120" stroke="currentColor" stroke-width="1" />
+      <path d="M0 90 C 160 60, 280 180, 500 145" stroke="#ff9fbe" stroke-opacity="0.6" stroke-width="1" />
+      <path d="M0 115 C 170 85, 290 205, 500 170" stroke="currentColor" stroke-width="1" />
+    </svg>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Column: Brand Identity & Intro -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#04e2b9]">
+            <span class="w-2 h-2 rounded-full bg-[#04e2b9] inline-block animate-pulse"></span>
+            <span>IR001 · FUTURE-READY TECH PORTFOLIO</span>
+          </div>
+
+          <div>
+            <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-[5.25rem] leading-[1.02] tracking-tight">
+              <span class="text-[#e7f1ff]">Para</span><span class="text-[#04e2b9]">Ven</span><span class="text-[#04e2b9]">.</span>
+            </h1>
+            <div class="mt-4 space-y-1.5">
+              <p class="font-display font-bold text-xl sm:text-2xl text-[#e7f1ff]">
+                Bea Kate D. Dulagan
+              </p>
+              <p class="text-sm sm:text-base font-semibold text-[#04e2b9]">
+                BS Entertainment and Multimedia Computing (Gamification &amp; Design)
+              </p>
+              <p class="text-xs sm:text-sm font-medium text-[#ff9fbe]">
+                Designing Systems. Coding Stories. Choreographing Meaningful Experiences.
+              </p>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-[#e7f1ff]/75 leading-relaxed max-w-xl">
+            First-year Bachelor of Science in Entertainment and Multimedia Computing (BSEMC) student specializing in Gamification and Design at CIIT College of Innovation and Integrated Technology.
+          </p>
+
+          <!-- Hero Action Buttons -->
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#works" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-[#04e2b9] text-[#030c23] hover:bg-[#2ef2ce] transition-all duration-200 shadow-[0_8px_28px_rgba(4,226,185,0.28)]">
+              <span>Explore My Journey</span>
+              <span>↓</span>
+            </a>
+            <a href="https://b3aka73.github.io/bsemc-cs-portfolio/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-[#e7f1ff] bg-[#071435]/90 border border-[#e7f1ff]/15 hover:border-[#ff9fbe]/60 hover:text-[#ff9fbe] transition-all duration-200">
+              <span>CIIT CS Works Portfolio</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Concentric Orbital Graphic (matching ParaVen template) -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
+            <!-- Ambient Radial Glow -->
+            <div class="absolute inset-8 rounded-full bg-gradient-to-tr from-[#04e2b9]/10 via-transparent to-[#ff9fbe]/10 blur-2xl"></div>
+            
+            <svg viewBox="0 0 500 500" class="w-full h-full overflow-visible" aria-label="ParaVen interactive orbital emblem">
+              <defs>
+                <radialGradient id="nodeMint" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#04e2b9" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#04e2b9" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="nodePink" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff9fbe" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#ff9fbe" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Outer Subtle Ring -->
+              <circle cx="250" cy="250" r="215" fill="none" stroke="#e7f1ff" stroke-opacity="0.05" stroke-width="1" />
+              
+              <!-- Dashed Orbit Ring -->
+              <g class="orbit-ccw">
+                <circle cx="250" cy="250" r="182" fill="none" stroke="#04e2b9" stroke-opacity="0.22" stroke-width="1.25" stroke-dasharray="6 10" />
+                <!-- Pink Orbital Node on Outer Ring -->
+                <circle cx="385" cy="128" r="16" fill="url(#nodePink)" class="node-pulse" />
+                <circle cx="385" cy="128" r="5.5" fill="#ff9fbe" />
+              </g>
+
+              <!-- Main Inner Orbit Ring -->
+              <g class="orbit-cw">
+                <circle cx="250" cy="250" r="142" fill="none" stroke="#e7f1ff" stroke-opacity="0.14" stroke-width="1.5" />
+                <!-- Mint Orbital Node on Inner Ring -->
+                <circle cx="144" cy="344" r="16" fill="url(#nodeMint)" class="node-pulse" />
+                <circle cx="144" cy="344" r="5" fill="#04e2b9" />
+                <!-- Secondary Small Ice Node -->
+                <circle cx="378" cy="312" r="3" fill="#e7f1ff" fill-opacity="0.7" />
+              </g>
+
+              <!-- Core Minimalist Ring -->
+              <circle cx="250" cy="250" r="96" fill="#06112d" fill-opacity="0.72" stroke="#04e2b9" stroke-opacity="0.22" stroke-width="1.2" />
+            </svg>
+          </div>
+          <p class="text-[11px] tracking-[0.22em] uppercase text-[#e7f1ff]/40 mt-2">
+            LOGIC · STORYTELLING · INTERACTION
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 01: ABOUT ME — THE ASPIRING TECH PROFESSIONAL
+  ========================================================== -->
+  <section id="about" class="py-20 sm:py-28 bg-[#05102b] border-y border-[#e7f1ff]/[0.06]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      
+      <!-- Eyebrow & Heading -->
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#04e2b9] mb-3">
+          ABOUT ME
+        </p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-[#e7f1ff] tracking-tight leading-tight">
+          The aspiring tech <span class="text-[#04e2b9]">professional</span><span class="text-[#ff9fbe]">.</span>
+        </h2>
+      </div>
+
+      <!-- Narrative Bio Paragraphs + Metadata Highlights -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-8 space-y-4 text-sm sm:text-base text-[#e7f1ff]/75 leading-relaxed">
+          <p>
+            I am a first-year BS Entertainment and Multimedia Computing (Gamification and Design) student at CIIT building a foundation in programming, database logic, and interactive media. Through my self-development journey in IR001, I discovered that rather than rushing to dominate a room, I listen closely, spot gaps in workflow, and take early initiative.
+          </p>
+          <p>
+            Alongside constructive <strong class="text-[#04e2b9] font-semibold">"Collaborating Owl"</strong> teamwork and disciplined time management, I aim to pursue <strong class="text-[#e7f1ff] font-semibold">Gamification Design, Game Systems, or Interactive UX/UI</strong>, where I can bridge logical problem-solving with human-centered storytelling.
+          </p>
+        </div>
+
+        <!-- Metadata Highlights -->
+        <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+          <div class="pt-4 border-t-2 border-[#ff9fbe]">
+            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#e7f1ff]/50">ACADEMIC PROGRAM</p>
+            <p class="mt-1 font-display font-bold text-base sm:text-lg text-[#e7f1ff]">BSEMC – Gamification &amp; Design at CIIT</p>
+            <p class="text-xs text-[#04e2b9] mt-0.5">CIIT College of Innovation and Integrated Technology</p>
+          </div>
+          <div class="pt-4 border-t-2 border-[#04e2b9]">
+            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#e7f1ff]/50">FOCUS AREAS</p>
+            <p class="mt-1 font-display font-bold text-base sm:text-lg text-[#e7f1ff]">Gamification Design, Game Systems &amp; Interactive UX/UI</p>
+            <p class="text-xs text-[#e7f1ff]/60 mt-0.5">Quezon City, Metro Manila, Philippines</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Strengths & Skills Cards -->
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Personal Strengths -->
+        <div class="pv-card rounded-2xl p-6 sm:p-7">
+          <div class="w-10 h-10 rounded-xl bg-[#04e2b9]/10 border border-[#04e2b9]/30 flex items-center justify-center text-[#04e2b9] mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#e7f1ff] mb-2.5">Personal Strengths</h3>
+          <p class="text-xs sm:text-sm text-[#e7f1ff]/65 leading-relaxed mb-4">
+            Visual Learner with High Conscientiousness &amp; Low Neuroticism, grounded in VIA strengths of Fairness, Judgment, Humility, Prudence, and Honesty—listening closely to spot workflow gaps and take early initiative.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#04e2b9]/10 text-[#04e2b9]">Visual Learner</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#e7f1ff]/[0.06] text-[#e7f1ff]/80">Early Initiative</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#e7f1ff]/[0.06] text-[#e7f1ff]/80">Prudence &amp; Judgment</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Technical Skills in Progress -->
+        <div class="pv-card rounded-2xl p-6 sm:p-7">
+          <div class="w-10 h-10 rounded-xl bg-[#ff9fbe]/10 border border-[#ff9fbe]/30 flex items-center justify-center text-[#ff9fbe] mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#e7f1ff] mb-2.5">Technical Skills in Progress</h3>
+          <p class="text-xs sm:text-sm text-[#e7f1ff]/65 leading-relaxed mb-4">
+            Java CLI programming, 3NF SQL relational database design, C++ flowcharts &amp; logic, UI/UX layout systems, and game concept architecture—advancing into Unity, Godot, and multi-language coding.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#ff9fbe]/10 text-[#ff9fbe]">C++, Java &amp; SQL</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#e7f1ff]/[0.06] text-[#e7f1ff]/80">Game &amp; UX/UI</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#e7f1ff]/[0.06] text-[#e7f1ff]/80">Unity / Godot</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Soft Skills & Collaborating Owl -->
+        <div class="pv-card rounded-2xl p-6 sm:p-7">
+          <div class="w-10 h-10 rounded-xl bg-[#04e2b9]/10 border border-[#04e2b9]/30 flex items-center justify-center text-[#04e2b9] mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#e7f1ff] mb-2.5">Soft Skills &amp; Collaborating Owl</h3>
+          <p class="text-xs sm:text-sm text-[#e7f1ff]/65 leading-relaxed mb-4">
+            Constructive "Collaborating Owl" conflict resolution, active listening with 'I' statements, 100%-tracked 14-day time &amp; stress routines, and proactive shared team documentation.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#04e2b9]/10 text-[#04e2b9]">Collaborating Owl</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#e7f1ff]/[0.06] text-[#e7f1ff]/80">Time Discipline</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#e7f1ff]/[0.06] text-[#e7f1ff]/80">Shared Docs</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 02: MY LEARNING JOURNEY & WORKS ("Growth in motion.")
+  ========================================================== -->
+  <section id="works" class="py-20 sm:py-28 bg-[#030c23]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+      <!-- Section Header Row -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#e7f1ff]/[0.08]">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#04e2b9] mb-3">
+            // 02. MY LEARNING JOURNEY &amp; WORKS
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-[#e7f1ff] tracking-tight">
+            Growth in <span class="text-[#04e2b9]">motion</span><span class="text-[#ff9fbe]">.</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#e7f1ff]/65 max-w-md leading-relaxed">
+          All <strong class="text-[#e7f1ff]">13 portfolio entries</strong> from my 1st Term coursework—clearly distinguishing <span class="text-[#04e2b9] font-medium">12 Completed</span> outputs from <span class="text-[#ff9fbe] font-medium">1 Planned</span> visual concept. Click any card for full reflections or open available Google Drive artifacts directly.
+        </p>
+      </div>
+
+      <!-- Interactive Filter Bar -->
+      <div class="mt-7 flex flex-wrap items-center justify-between gap-4">
+        <div id="works-filter-bar" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter portfolio works">
+          <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#04e2b9] text-[#030c23] transition-all">
+            All Works (13)
+          </button>
+          <button type="button" data-filter="completed" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#071435] text-[#e7f1ff]/80 border border-[#e7f1ff]/12 hover:border-[#04e2b9]/50 transition-all">
+            Completed (12)
+          </button>
+          <button type="button" data-filter="planned" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#071435] text-[#e7f1ff]/80 border border-[#e7f1ff]/12 hover:border-[#ff9fbe]/50 transition-all">
+            Planned (1)
+          </button>
+          <button type="button" data-filter="IR001" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#071435] text-[#e7f1ff]/80 border border-[#e7f1ff]/12 hover:border-[#04e2b9]/50 transition-all">
+            IR001 (4)
+          </button>
+          <button type="button" data-filter="CS" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#071435] text-[#e7f1ff]/80 border border-[#e7f1ff]/12 hover:border-[#04e2b9]/50 transition-all">
+            CS (5)
+          </button>
+          <button type="button" data-filter="GD" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#071435] text-[#e7f1ff]/80 border border-[#e7f1ff]/12 hover:border-[#04e2b9]/50 transition-all">
+            Gamification &amp; Design (4)
+          </button>
+        </div>
+        <span id="filter-count-label" class="text-xs text-[#e7f1ff]/50">Showing 13 of 13 entries</span>
+      </div>
+
+      <!-- SUBSECTION A: MY SELF-DEVELOPMENT WORKS (IR001) -->
+      <div id="subsection-sd" class="mt-10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+          <div class="flex items-center gap-3">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-[#e7f1ff]">My Self-Development Works</h3>
+            <span class="text-xs font-medium text-[#e7f1ff]/50">· IR001</span>
+          </div>
+          <span id="sd-count-badge" class="text-xs text-[#04e2b9] font-medium">4 Completed Outputs</span>
+        </div>
+
+        <div id="self-dev-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards populated dynamically from structured CMS data -->
+        </div>
+
+        <p class="mt-5 text-xs text-[#e7f1ff]/45 italic">
+          * All 4 IR001 self-development outputs above are original student works completed during 1T AY 2026–2027.
+        </p>
+      </div>
+
+      <!-- SUBSECTION B: MY TECH LEARNING & PROJECTS (BSEMC G&D) -->
+      <div id="subsection-gd" class="mt-16 pt-12 border-t border-[#e7f1ff]/[0.08]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+          <div class="flex items-center gap-3">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-[#e7f1ff]">My Tech Learning &amp; Projects</h3>
+            <span class="text-xs font-medium text-[#e7f1ff]/50">· BSEMC G&amp;D</span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px]">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#04e2b9]/10 text-[#04e2b9] border border-[#04e2b9]/25">8 Completed</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#ff9fbe]/10 text-[#ff9fbe] border border-[#ff9fbe]/25">1 Planned</span>
+          </div>
+        </div>
+
+        <!-- Callout Banner for Dedicated CIIT CS Works Portfolio -->
+        <div class="mb-7 rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-[#071435] via-[#0a1c47] to-[#071435] border border-[#04e2b9]/30 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_10px_30px_-12px_rgba(4,226,185,0.2)]">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] uppercase text-[#04e2b9]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#04e2b9]"></span>
+              <span>Explore More CS Coursework</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#e7f1ff]/80 leading-relaxed">
+              Access my dedicated CIIT Computer Science coursework, programming exercises, and lab repositories at <span class="text-[#ff9fbe] font-medium">b3aka73.github.io/bsemc-cs-portfolio</span>
+            </p>
+          </div>
+          <a href="https://b3aka73.github.io/bsemc-cs-portfolio/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#04e2b9] text-[#030c23] hover:bg-[#2ef2ce] transition-colors shrink-0 shadow-[0_6px_20px_rgba(4,226,185,0.25)]">
+            <span>Open CIIT CS Portfolio</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div id="tech-projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards populated dynamically from structured CMS data -->
+        </div>
+
+        <p class="mt-5 text-xs text-[#e7f1ff]/45 italic">
+          * Completed coursework (GD-01 through GD-08) is clearly distinguished from planned visual concept deliverables (GD-09).
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 03: MY GOALS & CAREER DIRECTION ("Designing what's next.")
+  ========================================================== -->
+  <section id="goals" class="py-20 sm:py-28 bg-[#05102b] border-y border-[#e7f1ff]/[0.06]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+      <!-- Section Header Row -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#04e2b9] mb-3">
+            MY GOALS &amp; CAREER DIRECTION
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-[#e7f1ff] tracking-tight">
+            Designing what’s <span class="text-[#04e2b9]">next</span><span class="text-[#ff9fbe]">.</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#e7f1ff]/65 max-w-md leading-relaxed">
+          Aligning my IR001 self-assessments, Gap Analysis, and technical foundation into clear, actionable development milestones for my BSEMC journey.
+        </p>
+      </div>
+
+      <!-- 3 Career Direction Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Target Career / Specialization -->
+        <div class="pv-card rounded-2xl p-6 sm:p-7">
+          <div class="w-10 h-10 rounded-xl bg-[#04e2b9]/10 border border-[#04e2b9]/30 flex items-center justify-center text-[#04e2b9] mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <p class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#04e2b9] mb-1.5">TARGET CAREER / SPECIALIZATION</p>
+          <h3 class="font-display font-bold text-lg text-[#e7f1ff] mb-2.5">Gamification Designer / Game Systems &amp; UX/UI Designer</h3>
+          <p class="text-xs sm:text-sm text-[#e7f1ff]/70 leading-relaxed">
+            Gamification Designer / Game Systems &amp; UX/UI Designer — creating interactive digital products and games that merge engaging mechanics with meaningful stories.
+          </p>
+        </div>
+
+        <!-- Card 2: Current Readiness -->
+        <div class="pv-card rounded-2xl p-6 sm:p-7">
+          <div class="w-10 h-10 rounded-xl bg-[#ff9fbe]/10 border border-[#ff9fbe]/30 flex items-center justify-center text-[#ff9fbe] mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <p class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#ff9fbe] mb-1.5">CURRENT READINESS</p>
+          <h3 class="font-display font-bold text-lg text-[#e7f1ff] mb-2.5">Foundational Strengths &amp; Pacing</h3>
+          <p class="text-xs sm:text-sm text-[#e7f1ff]/70 leading-relaxed">
+            I bring a strong foundation in visual branding, structured documentation, collaborative teamwork, beginner-to-intermediate programming logic (C++, Java, SQL), and a natural sense of pacing and user engagement shaped by years of choreography and game analysis.
+          </p>
+        </div>
+
+        <!-- Card 3: Areas for Improvement -->
+        <div class="pv-card rounded-2xl p-6 sm:p-7">
+          <div class="w-10 h-10 rounded-xl bg-[#04e2b9]/10 border border-[#04e2b9]/30 flex items-center justify-center text-[#04e2b9] mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <p class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#04e2b9] mb-1.5">AREAS FOR IMPROVEMENT</p>
+          <h3 class="font-display font-bold text-lg text-[#e7f1ff] mb-2.5">Engines, Prototypes &amp; Voice</h3>
+          <p class="text-xs sm:text-sm text-[#e7f1ff]/70 leading-relaxed">
+            Deepening my hands-on proficiency in game engines (such as Unity or Godot) and coding with different languages, building complete playable prototypes from scratch, and speaking up even earlier in fast-paced team brainstorms.
+          </p>
+        </div>
+      </div>
+
+      <!-- My Development Goals Subsection -->
+      <div class="mt-14 pt-10 border-t border-[#e7f1ff]/[0.08]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-[#e7f1ff]">My Development Goals</h3>
+          <span class="text-xs font-medium text-[#04e2b9]">3 Actionable Milestones</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Goal 1 -->
+          <div class="pv-card goal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#04e2b9]">GOAL 01</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-[#e7f1ff] mb-2.5">
+                Build My First Playable Prototype
+              </h4>
+              <p class="text-xs sm:text-sm text-[#e7f1ff]/70 leading-relaxed mb-5">
+                Complete a playable vertical slice or interactive UI prototype of my narrative simulation game concept—measured by a working build and design documentation—by the end of my 1st Year (AY 2026–2027).
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-[#e7f1ff]/[0.08]">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#04e2b9]/12 text-[#04e2b9] border border-[#04e2b9]/30">
+                Working Build &amp; Docs · End of 1st Year (AY 2026–2027)
+              </span>
+            </div>
+          </div>
+
+          <!-- Goal 2 -->
+          <div class="pv-card goal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#ff9fbe]">GOAL 02</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-[#e7f1ff] mb-2.5">
+                Strengthen Full-Stack &amp; Interactive Coding Fundamentals
+              </h4>
+              <p class="text-xs sm:text-sm text-[#e7f1ff]/70 leading-relaxed mb-5">
+                Complete at least 3 structured coding/database mini-projects (spanning Java/C++ logic and SQL data handling) uploaded to GitHub by mid-2027.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-[#e7f1ff]/[0.08]">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#ff9fbe]/12 text-[#ff9fbe] border border-[#ff9fbe]/30">
+                3+ GitHub Mini-Projects · Mid-2027
+              </span>
+            </div>
+          </div>
+
+          <!-- Goal 3 -->
+          <div class="pv-card goal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#04e2b9]">GOAL 03</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-[#e7f1ff] mb-2.5">
+                Sustain Proactive Team Leadership
+              </h4>
+              <p class="text-xs sm:text-sm text-[#e7f1ff]/70 leading-relaxed mb-5">
+                Continue applying the Collaborating Owl framework across all group projects—measured by taking initiative on project documentation and contributing at least one direct verbal proposal per team meeting—throughout every term of my college coursework.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-[#e7f1ff]/[0.08]">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#04e2b9]/12 text-[#04e2b9] border border-[#04e2b9]/30">
+                Docs Initiative + 1 Proposal/Meeting · Every Term
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 04: CONTACT & FOOTER
+  ========================================================== -->
+  <footer id="contact" class="pt-20 sm:pt-28 pb-10 bg-[#030c23] relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pb-16 border-b border-[#e7f1ff]/[0.08]">
+        
+        <!-- Left Column -->
+        <div class="lg:col-span-6 space-y-5">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#04e2b9]">
+            CONTACT
+          </p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-[#e7f1ff] leading-[1.1] tracking-tight">
+            Let’s make<br />
+            something<br />
+            <span class="text-[#04e2b9]">matter</span><span class="text-[#ff9fbe]">.</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[#e7f1ff]/65 leading-relaxed max-w-md">
+            Open to game jam collaborations, gamification &amp; interactive UX/UI projects, and creative tech connections.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a href="mailto:beakate555@gmail.com" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-[#04e2b9] text-[#030c23] hover:bg-[#2ef2ce] transition-all shadow-[0_8px_24px_rgba(4,226,185,0.25)]">
+              <span>Email Me</span>
+              <span>↗</span>
+            </a>
+            <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-semibold text-[#e7f1ff] bg-[#071435] border border-[#e7f1ff]/15 hover:border-[#04e2b9]/50 transition-all">
+              <span id="copy-btn-text">Copy Email</span>
+            </button>
+          </div>
+          <div class="pt-2 flex flex-wrap items-center gap-4 text-xs font-medium text-[#e7f1ff]/60">
+            <a href="https://b3aka73.github.io/bsemc-cs-portfolio/" target="_blank" rel="noopener noreferrer" class="text-[#04e2b9] hover:underline transition-colors">CIIT CS Works Portfolio ↗</a>
+            <span>·</span>
+            <a href="https://github.com/b3aka73" target="_blank" rel="noopener noreferrer" class="hover:text-[#04e2b9] transition-colors">GitHub ↗</a>
+            <span>·</span>
+            <a href="https://drive.google.com/file/d/15e9FPOjpLsL1V-hED6BLFFV3xeznvMua/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="hover:text-[#ff9fbe] transition-colors">Branding Card ↗</a>
+          </div>
+        </div>
+
+        <!-- Right Column: Dark Glass Contact Info Card -->
+        <div class="lg:col-span-6">
+          <div class="pv-card rounded-2xl p-6 sm:p-8 divide-y divide-[#e7f1ff]/[0.08]">
+            
+            <!-- Row 1: Name & Brand -->
+            <div class="pb-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-[#04e2b9]/10 border border-[#04e2b9]/30 flex items-center justify-center text-[#04e2b9] shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#e7f1ff]/45">NAME &amp; BRAND</p>
+                <p class="mt-1 text-sm sm:text-base font-semibold text-[#e7f1ff]">Bea Kate D. Dulagan | Brand: ParaVen</p>
+                <a href="mailto:beakate555@gmail.com" class="text-xs sm:text-sm text-[#04e2b9] hover:underline mt-0.5 inline-block break-all">beakate555@gmail.com</a>
+              </div>
+            </div>
+
+            <!-- Row 2: Program & Institution -->
+            <div class="py-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-[#04e2b9]/10 border border-[#04e2b9]/30 flex items-center justify-center text-[#04e2b9] shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#e7f1ff]/45">PROGRAM &amp; INSTITUTION</p>
+                <p class="mt-1 text-sm sm:text-base font-semibold text-[#e7f1ff]">BS Entertainment and Multimedia Computing (Gamification &amp; Design) – CIIT College of Innovation and Integrated Technology</p>
+              </div>
+            </div>
+
+            <!-- Row 3: Location & CS Portfolio -->
+            <div class="pt-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-[#ff9fbe]/10 border border-[#ff9fbe]/30 flex items-center justify-center text-[#ff9fbe] shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#e7f1ff]/45">LOCATION &amp; CS PORTFOLIO</p>
+                <p class="mt-1 text-sm sm:text-base font-semibold text-[#e7f1ff]">Quezon City, Metro Manila, Philippines</p>
+                <a href="https://b3aka73.github.io/bsemc-cs-portfolio/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-[#ff9fbe] hover:underline mt-1 inline-flex items-center gap-1 break-all">
+                  <span>https://b3aka73.github.io/bsemc-cs-portfolio/</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#e7f1ff]/45">
+        <p>© 2026 ParaVen · Bea Kate D. Dulagan · CIIT College of Innovation and Integrated Technology</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://b3aka73.github.io/bsemc-cs-portfolio/" target="_blank" rel="noopener noreferrer" class="text-[#04e2b9] hover:underline">CIIT CS Works Portfolio ↗</a>
+          <span>·</span>
+          <span>IR001 Self-Development Portfolio</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE DETAIL MODAL FOR WORKS & REFLECTIONS
+  ========================================================== -->
+  <div id="work-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#020714]/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-[#071435] border border-[#e7f1ff]/15 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      
+      <!-- Modal Top Accent Bar -->
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#04e2b9] to-[#ff9fbe] shrink-0"></div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <!-- Header -->
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="modal-id-course" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-[#030c23] text-[#04e2b9] border border-[#04e2b9]/30"></span>
+              <span id="modal-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"></span>
+              <span id="modal-date" class="text-[11px] font-medium text-[#e7f1ff]/50"></span>
+            </div>
+            <p id="modal-category" class="text-xs font-medium text-[#ff9fbe] mb-1"></p>
+            <h3 id="modal-title" class="font-display font-extrabold text-xl sm:text-2xl text-[#e7f1ff] leading-snug"></h3>
+          </div>
+          <button id="close-modal-btn" aria-label="Close modal" class="p-2 rounded-xl bg-[#e7f1ff]/[0.06] text-[#e7f1ff]/70 hover:text-[#ff9fbe] hover:bg-[#e7f1ff]/10 transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Body Content -->
+        <div class="mt-6 space-y-5 text-sm text-[#e7f1ff]/75 leading-relaxed">
+          <div>
+            <h4 class="text-xs font-bold tracking-wider uppercase text-[#e7f1ff]/50 mb-1.5">Artifact Summary &amp; Scope</h4>
+            <p id="modal-summary"></p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#030c23]/75 border border-[#04e2b9]/20">
+            <h4 class="text-xs font-bold tracking-wider uppercase text-[#04e2b9] mb-1.5">Key Takeaway &amp; Learning Reflection</h4>
+            <p id="modal-takeaway" class="text-[#e7f1ff]/90"></p>
+          </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="mt-7 pt-4 border-t border-[#e7f1ff]/[0.08] flex flex-wrap items-center justify-between gap-3">
+          <div id="modal-action-slot">
+            <a id="modal-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-[#04e2b9] text-[#030c23] hover:bg-[#2ef2ce] transition-colors shadow-[0_6px_20px_rgba(4,226,185,0.25)]">
+              <span>Open Google Drive Artifact</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <span id="modal-planned-badge" class="hidden items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#ff9fbe]/12 text-[#ff9fbe] border border-[#ff9fbe]/35">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#ff9fbe]"></span>
+              <span>Planned Artifact · Upcoming Deliverable</span>
+            </span>
+          </div>
+          <button id="modal-done-btn" type="button" class="px-5 py-2.5 rounded-full text-xs font-semibold text-[#e7f1ff]/80 bg-[#e7f1ff]/[0.06] hover:bg-[#e7f1ff]/12 transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION (Replaces alert() cleanly)
+  ========================================================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#071435] border border-[#04e2b9]/50 text-xs sm:text-sm font-medium text-[#e7f1ff] shadow-xl">
+    <span class="w-2 h-2 rounded-full bg-[#04e2b9]"></span>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: CMS PORTFOLIO DATA (13 ITEMS), FILTERING & MODAL
+  ========================================================== -->
+  <script>
+    // Subsection A: My Self-Development Works (IR001) — 4 items from CMS_Works
+    const selfDevelopmentWorks = [
+      {
+        id: 'SD-01',
+        section: 'SD',
+        filterGroup: 'IR001',
+        course: 'IR001',
+        category: 'Self-Development & Strengths',
+        status: 'Completed',
+        statusType: 'completed',
+        date: 'Sep 23, 2026',
+        title: 'My Strengths Map',
+        summary: 'Maps Visual Learner style, Big Five traits (High Conscientiousness, Low Neuroticism), and VIA strengths (Fairness, Judgment, Humility, Prudence, Honesty) into methodical visual problem-solving and level-headed team collaboration.',
+        takeaway: 'Aligns disciplined planning and calm decision-making with structured game/UI design and reliable group execution.',
+        driveUrl: 'https://drive.google.com/file/d/17sAyh7PsNec7lB2n5VUmPTX6SU51SSzd/view?usp=drivesdk'
+      },
+      {
+        id: 'SD-02',
+        section: 'SD',
+        filterGroup: 'IR001',
+        course: 'IR001',
+        category: 'Career & SMART Roadmap',
+        status: 'Completed',
+        statusType: 'completed',
+        date: 'Oct 3, 2026',
+        title: 'Career Goal, Gap Analysis & SMART Goals',
+        summary: 'Evaluates readiness for a Jr./Sr. Mobile Game Programmer role and outlines four time-bound SMART goals covering C#/Unity3D, clean code patterns on GitHub, a 2-game portfolio showcase, and mobile APK/iOS export.',
+        takeaway: 'Turns long-term game programming ambitions into measurable 3-to-6-month milestones.',
+        driveUrl: 'https://drive.google.com/file/d/1JIb3UPlXfx65AHA3K4IGorK7d3FCFIuM/view?usp=drivesdk'
+      },
+      {
+        id: 'SD-03',
+        section: 'SD',
+        filterGroup: 'IR001',
+        course: 'IR001',
+        category: 'Time & Stress Mastery',
+        status: 'Completed',
+        statusType: 'completed',
+        date: '14-Day Cycle (IR001)',
+        title: 'Self-Development Plan 1: Time & Stress Management + Creative Progress Report',
+        summary: '14-day habit challenge (100% completion across all tracked habits) pairing daily alarms, same-day/easy-task prioritization, and structured breaks with dance visualization, video breaks, and casual gaming.',
+        takeaway: 'Treats intentional rest and creative hobbies as protective routines that sustain focus and prevent burnout.',
+        driveUrl: 'https://drive.google.com/file/d/1reowULhz5AzAa5sajie8OnUalPQiYY7x/view?usp=drivesdk'
+      },
+      {
+        id: 'SD-04',
+        section: 'SD',
+        filterGroup: 'IR001',
+        course: 'IR001',
+        category: 'Conflict & Team Collaboration',
+        status: 'Completed',
+        statusType: 'completed',
+        date: 'Oct 26 – Nov 8, 2026',
+        title: 'Self-Development Plan 2: Conflict Management (\'Collaborating Owl\')',
+        summary: 'Two-week practice using \'I\' statements, active listening, clarifying questions, and shared planning docs to move from quiet compliance to constructive team initiative.',
+        takeaway: 'Taking early initiative and speaking up directly strengthens team alignment when group members go quiet or fall behind.',
+        driveUrl: 'https://drive.google.com/file/d/1RuWYtuggdVAfenpPZEy6lS2dxyXbau1L/view?usp=drivesdk'
+      }
+    ];
+
+    // Subsection B: My Tech Learning & Projects (BSEMC G&D) — 9 items from CMS_Works
+    const techLearningProjects = [
+      {
+        id: 'GD-01',
+        section: 'GD',
+        filterGroup: 'GD',
+        course: 'BSEMC G&D',
+        category: 'Gamification & Game Design',
+        status: 'Completed',
+        statusType: 'completed',
+        date: '1T AY 2026–2027',
+        title: 'Liwanag VS Realidad — Game Concept Document',
+        summary: 'Narrative visual novel, career-simulation RPG, and resource management game concept following a fresh graduate intern at a Philippine human rights NGO across a 5-phase operational loop and three career promotion tracks.',
+        takeaway: 'Blends branching narrative choice, stat checks, and resource trade-offs (NGO funds, time slots, stamina/stress) into a cohesive design pitch.',
+        driveUrl: 'https://drive.google.com/file/d/1y-AsOCbc-p9EmbNnFJGincMrVzEDexda/view?usp=drivesdk'
+      },
+      {
+        id: 'GD-02',
+        section: 'GD',
+        filterGroup: 'GD',
+        course: 'G&D Folder',
+        category: 'Personal Branding & UI',
+        status: 'Completed',
+        statusType: 'completed',
+        date: '1T AY 2026–2027',
+        title: 'Personal Branding Business Card Set (Front & Back)',
+        summary: 'Front and back card assets highlighting Gamification & Design specialization, Quezon City location, and quick-access portfolio QR code.',
+        takeaway: 'Applies visual hierarchy and clear contact signposting to a compact print/digital brand artifact.',
+        driveUrl: 'https://drive.google.com/file/d/1HehNuKGoUNOOutdI4ovVQSWrwpxVeMho/view?usp=drivesdk'
+      },
+      {
+        id: 'GD-03',
+        section: 'GD',
+        filterGroup: 'CS',
+        course: 'CS001',
+        category: 'Information Design & Games',
+        status: 'Completed',
+        statusType: 'completed',
+        date: '1T AY 2026–2027',
+        title: 'IT Career Infographic: Video Game Developer',
+        summary: 'Infographic breaking down video game developer roles, core skills (C++, C#, Java, engines, debugging/optimization), team collaboration with DBAs, and a hypothetical Quezon City indie studio case study (LikhaPlay Interactive).',
+        takeaway: 'Synthesizes game engineering workflows, performance optimization for budget phones, and cross-role collaboration.',
+        driveUrl: 'https://drive.google.com/file/d/1kooOUh6loR8e1a6hBh4FHNW1AfhfaJXL/view?usp=drivesdk'
+      },
+      {
+        id: 'GD-04',
+        section: 'GD',
+        filterGroup: 'CS',
+        course: 'CS001',
+        category: 'Information Design & Web',
+        status: 'Completed',
+        statusType: 'completed',
+        date: '1T AY 2026–2027',
+        title: 'Internet Concepts Infographic',
+        summary: 'Visual guide explaining the Internet vs. World Wide Web, client-server communication and HTTP protocols, browsers vs. search engines, academic tools, and four source-credibility checks.',
+        takeaway: 'Translates foundational web architecture concepts into clear visual analogies and structured reference takeaways.',
+        driveUrl: 'https://drive.google.com/file/d/1tzlFep-9jHTo8wxdc-HEFZyTVKWjZsMb/view?usp=drivesdk'
+      },
+      {
+        id: 'GD-05',
+        section: 'GD',
+        filterGroup: 'CS',
+        course: 'CS102',
+        category: 'Software & Java Programming',
+        status: 'Completed',
+        statusType: 'completed',
+        date: 'Nov 2026',
+        title: 'Personal Budget Tracker (Java CLI App & Presentation Deck)',
+        summary: 'Command-line Java application supporting expense logging, category subtotals, weekly/monthly spending summaries, terminal hash bar charts, input validation, and CSV export/import (budget_data.csv) paired with a final presentation deck.',
+        takeaway: 'Demonstrates structured array handling, defensive input validation, file persistence with error recovery, and data visualization in the console.',
+        driveUrl: 'https://drive.google.com/file/d/1sEHsrvIhluxGYwlyBcPDoZ1l1swfAZJi/view?usp=drivesdk'
+      },
+      {
+        id: 'GD-06',
+        section: 'GD',
+        filterGroup: 'CS',
+        course: 'CS102',
+        category: 'Software & Java Programming',
+        status: 'Completed',
+        statusType: 'completed',
+        date: '1T AY 2026–2027',
+        title: 'Java Flow Controls Activity (3 Console Programs)',
+        summary: 'Three Java console programs practicing loops, conditionals, arrays, and input validation: a 5-question reptile quiz with score calculation, a non-negative integer factorial calculator, and a 1–1000 number-to-words converter.',
+        takeaway: 'Builds core control-flow logic, loop termination, and range validation in Java.',
+        driveUrl: 'https://drive.google.com/file/d/1LzWGyySn-4iLZXjhqWxMh5eJXHk7qrY6/view?usp=drivesdk'
+      },
+      {
+        id: 'GD-07',
+        section: 'GD',
+        filterGroup: 'CS',
+        course: 'CS105',
+        category: 'Database & SQL Systems',
+        status: 'Completed',
+        statusType: 'completed',
+        date: 'Dec 2026',
+        title: 'Pulse & Frame Digital — Normalized Database Proposal & SQL Script',
+        summary: '3NF relational database architecture, ER model, role-based access control matrix, and SQL schema/CRUD script (sme_cs105) across 7 tables for a full-service digital marketing agency.',
+        takeaway: 'Structures normalized entities, foreign-key constraints, junction tables, and multi-table joins to prevent scattered data and billing errors.',
+        driveUrl: 'https://drive.google.com/file/d/1XTd7Y2r-QB7thUoCj9RIxC07CNcFxchr/view?usp=drivesdk'
+      },
+      {
+        id: 'GD-08',
+        section: 'GD',
+        filterGroup: 'CS',
+        course: 'CS001',
+        category: 'Logic & Flowchart Design',
+        status: 'Completed',
+        statusType: 'completed',
+        date: 'Oct 3, 2026',
+        title: 'Activity 2: BMI & Classification Flowchart Design',
+        summary: 'Algorithm, C++-style pseudocode, and flowchart designing Body Mass Index calculation (weight / height^2) and decision branching into Underweight, Normal Weight, Overweight, and Obese statuses.',
+        takeaway: 'Translates step-by-step conditional logic into clear visual flowcharts and structured pseudocode.',
+        driveUrl: 'https://drive.google.com/file/d/1gU0-ngTjs8tRqKQbGYw8hWetFQWuVNVC/view?usp=drivesdk'
+      },
+      {
+        id: 'GD-09',
+        section: 'GD',
+        filterGroup: 'GD',
+        course: 'BSEMC G&D',
+        category: 'Game Art & Visual Design',
+        status: 'Planned',
+        statusType: 'planned',
+        date: '1T AY 2026–2027',
+        title: 'Liwanag VS Realidad — Key Art & Visual Concept',
+        summary: 'Visual concept and art direction showcasing split-screen contrast between festive Manila illuminations and informal riverbank settlements, featuring character archetypes and diegetic UI HUDs.',
+        takeaway: 'Establishes visual contrast, diegetic UI elements, and expressive character motifs to balance holiday warmth against urgent socio-legal advocacy.',
+        driveUrl: ''
+      }
+    ];
+
+    // Helper: Get status badge styling (#04e2b9 mint for Completed, #ff9fbe soft pink for Planned)
+    function getStatusBadgeClasses(type) {
+      if (type === 'completed') {
+        return 'bg-[#04e2b9]/12 text-[#04e2b9] border border-[#04e2b9]/35';
+      }
+      return 'bg-[#ff9fbe]/12 text-[#ff9fbe] border border-[#ff9fbe]/35';
+    }
+
+    // Render Card HTML
+    function createWorkCard(item) {
+      const badgeClass = getStatusBadgeClasses(item.statusType);
+      const isPlanned = item.statusType === 'planned';
+      const hasDriveUrl = Boolean(item.driveUrl && item.driveUrl.trim().length > 0);
+      const footerActionHtml = hasDriveUrl
+        ? `<a 
+            href="${item.driveUrl}" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            data-drive-direct="true"
+            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold bg-[#04e2b9]/10 text-[#04e2b9] border border-[#04e2b9]/30 hover:bg-[#04e2b9] hover:text-[#030c23] transition-colors"
+          >
+            <span>View File</span>
+            <span aria-hidden="true">↗</span>
+          </a>`
+        : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#ff9fbe]/12 text-[#ff9fbe] border border-[#ff9fbe]/35">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#ff9fbe]"></span>
+            <span>Planned Artifact</span>
+          </span>`;
+
+      return `
+        <article 
+          data-work-id="${item.id}" 
+          tabindex="0"
+          role="button"
+          aria-label="Inspect ${item.id}: ${item.title}"
+          class="work-card pv-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#04e2b9] ${isPlanned ? 'border-[#ff9fbe]/25' : ''}"
+        >
+          <div>
+            <!-- Top Row: Item ID + Course Tag Pill & Status Badge -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold tracking-wider uppercase bg-[#030c23]/90 text-[#04e2b9] border border-[#04e2b9]/25">
+                ${item.id} · ${item.course}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold ${badgeClass}">
+                ${item.status}
+              </span>
+            </div>
+
+            <!-- Date & Category Metadata -->
+            <div class="flex items-center justify-between gap-2 text-[11px] text-[#e7f1ff]/50 mb-2.5">
+              <span class="truncate">${item.category}</span>
+              <span class="shrink-0 text-[#e7f1ff]/45">${item.date}</span>
+            </div>
+
+            <!-- Title -->
+            <h4 class="font-display font-bold text-base sm:text-lg text-[#e7f1ff] group-hover:text-[#04e2b9] transition-colors mb-2.5 leading-snug">
+              ${item.title}
+            </h4>
+
+            <!-- Summary -->
+            <p class="text-xs sm:text-sm text-[#e7f1ff]/65 leading-relaxed mb-4">
+              ${item.summary}
+            </p>
+
+            <!-- Key Takeaway Callout -->
+            <div class="p-3 rounded-xl bg-[#030c23]/65 border-l-2 ${isPlanned ? 'border-[#ff9fbe]' : 'border-[#04e2b9]'}">
+              <p class="text-[10px] font-bold tracking-wider uppercase ${isPlanned ? 'text-[#ff9fbe]' : 'text-[#04e2b9]'} mb-0.5">
+                Key Takeaway
+              </p>
+              <p class="text-xs text-[#e7f1ff]/80 leading-relaxed">
+                ${item.takeaway}
+              </p>
+            </div>
+          </div>
+
+          <!-- Dual Action Footer: Modal Details + Direct Google Drive Link or Planned Badge -->
+          <div class="mt-5 pt-3.5 border-t border-[#e7f1ff]/[0.07] flex items-center justify-between gap-2 text-xs font-semibold">
+            <span class="text-[#e7f1ff]/55 group-hover:text-[#e7f1ff] transition-colors inline-flex items-center gap-1">
+              <span>Details</span>
+              <span aria-hidden="true">→</span>
+            </span>
+            ${footerActionHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    // Populate Grids with Filtering Support
+    const selfDevGrid = document.getElementById('self-dev-grid');
+    const techProjectsGrid = document.getElementById('tech-projects-grid');
+    const subsectionSd = document.getElementById('subsection-sd');
+    const subsectionGd = document.getElementById('subsection-gd');
+    const filterCountLabel = document.getElementById('filter-count-label');
+
+    function matchesFilter(item, filter) {
+      if (filter === 'all') return true;
+      if (filter === 'completed') return item.statusType === 'completed';
+      if (filter === 'planned') return item.statusType === 'planned';
+      return item.filterGroup === filter;
+    }
+
+    function renderPortfolioWorks(activeFilter = 'all') {
+      const filteredSd = selfDevelopmentWorks.filter((item) => matchesFilter(item, activeFilter));
+      const filteredGd = techLearningProjects.filter((item) => matchesFilter(item, activeFilter));
+
+      if (selfDevGrid) {
+        selfDevGrid.innerHTML = filteredSd.map(createWorkCard).join('');
+      }
+      if (techProjectsGrid) {
+        techProjectsGrid.innerHTML = filteredGd.map(createWorkCard).join('');
+      }
+
+      if (subsectionSd) {
+        subsectionSd.style.display = filteredSd.length > 0 ? 'block' : 'none';
+      }
+      if (subsectionGd) {
+        subsectionGd.style.display = filteredGd.length > 0 ? 'block' : 'none';
+        if (filteredSd.length === 0) {
+          subsectionGd.classList.remove('mt-16', 'pt-12', 'border-t');
+          subsectionGd.classList.add('mt-10');
+        } else {
+          subsectionGd.classList.add('mt-16', 'pt-12', 'border-t');
+          subsectionGd.classList.remove('mt-10');
+        }
+      }
+
+      const totalVisible = filteredSd.length + filteredGd.length;
+      if (filterCountLabel) {
+        filterCountLabel.textContent = `Showing ${totalVisible} of 13 entries`;
+      }
+    }
+
+    // Initial render of all 13 entries
+    renderPortfolioWorks('all');
+
+    // Filter Bar Interaction
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.remove('active', 'bg-[#04e2b9]', 'text-[#030c23]');
+          b.classList.add('bg-[#071435]', 'text-[#e7f1ff]/80');
+        });
+        btn.classList.add('active', 'bg-[#04e2b9]', 'text-[#030c23]');
+        btn.classList.remove('bg-[#071435]', 'text-[#e7f1ff]/80');
+        renderPortfolioWorks(btn.dataset.filter);
+      });
+    });
+
+    // Modal Logic
+    const allWorks = [...selfDevelopmentWorks, ...techLearningProjects];
+    const modal = document.getElementById('work-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalDoneBtn = document.getElementById('modal-done-btn');
+
+    function openWorkModal(workId) {
+      const item = allWorks.find((w) => w.id === workId);
+      if (!item) return;
+
+      document.getElementById('modal-id-course').textContent = `${item.id} · ${item.course}`;
+      const statusEl = document.getElementById('modal-status');
+      statusEl.textContent = item.status;
+      statusEl.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(item.statusType)}`;
+
+      document.getElementById('modal-date').textContent = item.date;
+      document.getElementById('modal-category').textContent = item.category;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-summary').textContent = item.summary;
+      document.getElementById('modal-takeaway').textContent = item.takeaway;
+
+      const driveLinkEl = document.getElementById('modal-drive-link');
+      const plannedBadgeEl = document.getElementById('modal-planned-badge');
+      const hasDriveUrl = Boolean(item.driveUrl && item.driveUrl.trim().length > 0);
+
+      if (hasDriveUrl) {
+        driveLinkEl.href = item.driveUrl;
+        driveLinkEl.classList.remove('hidden');
+        driveLinkEl.classList.add('inline-flex');
+        plannedBadgeEl.classList.add('hidden');
+        plannedBadgeEl.classList.remove('inline-flex');
+      } else {
+        driveLinkEl.removeAttribute('href');
+        driveLinkEl.classList.add('hidden');
+        driveLinkEl.classList.remove('inline-flex');
+        plannedBadgeEl.classList.remove('hidden');
+        plannedBadgeEl.classList.add('inline-flex');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWorkModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', (e) => {
+      // Allow direct "View File ↗" links to open without triggering the modal
+      if (e.target.closest('[data-drive-direct="true"]')) {
+        return;
+      }
+      const card = e.target.closest('.work-card');
+      if (card) {
+        openWorkModal(card.dataset.workId);
+      }
+      if (e.target === modal) {
+        closeWorkModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeWorkModal();
+      }
+      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement.classList.contains('work-card')) {
+        e.preventDefault();
+        openWorkModal(document.activeElement.dataset.workId);
+      }
+    });
+
+    closeModalBtn.addEventListener('click', closeWorkModal);
+    modalDoneBtn.addEventListener('click', closeWorkModal);
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Toast & Copy Email Functionality (iFrame-safe execCommand fallback)
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    let toastTimeout;
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    copyEmailBtn.addEventListener('click', () => {
+      const emailText = 'beakate555@gmail.com';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = emailText;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied beakate555@gmail.com to clipboard!');
+      } catch (err) {
+        showToast('Email: beakate555@gmail.com');
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Active Navigation Highlighting on Scroll
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 130;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove('text-[#04e2b9]', 'font-semibold');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('text-[#04e2b9]', 'font-semibold');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
